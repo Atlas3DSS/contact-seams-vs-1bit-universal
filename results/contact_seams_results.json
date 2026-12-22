@@ -1,0 +1,158 @@
+{
+  "schema_version": "contact_seams_vs_1bit_universal/v1",
+  "certifies_zero_unknowns": false,
+  "seed": 20261222,
+  "CS_T1_antonym_fec": {
+    "eo": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 1.0,
+      "mean_norm_edit_distance": 0.3837,
+      "prefix_drop_inversion_rate": 1.0,
+      "unique_roots_required": 24
+    },
+    "en": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 0.0,
+      "mean_norm_edit_distance": 0.8574,
+      "prefix_drop_inversion_rate": 0.0,
+      "unique_roots_required": 48
+    },
+    "es": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 0.0,
+      "mean_norm_edit_distance": 0.7658,
+      "prefix_drop_inversion_rate": 0.0,
+      "unique_roots_required": 48
+    },
+    "ru": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 0.0417,
+      "mean_norm_edit_distance": 0.6276,
+      "prefix_drop_inversion_rate": 0.0417,
+      "unique_roots_required": 47
+    },
+    "ja": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 0.0,
+      "mean_norm_edit_distance": 0.6758,
+      "prefix_drop_inversion_rate": 0.0,
+      "unique_roots_required": 48
+    },
+    "zh": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 0.0,
+      "mean_norm_edit_distance": 0.8004,
+      "prefix_drop_inversion_rate": 0.0,
+      "unique_roots_required": 48
+    },
+    "sw": {
+      "n_pairs": 24,
+      "prefix_1bit_ridge_rate": 0.0,
+      "mean_norm_edit_distance": 0.8792,
+      "prefix_drop_inversion_rate": 0.0,
+      "unique_roots_required": 48
+    }
+  },
+  "CS_T2_correlative_aliasing": {
+    "esperanto_5x9": {
+      "n_words": 45,
+      "mean_nn_edit_dist": 1.0,
+      "frac_at_dist1": 1.0,
+      "dist1_pairs": 111,
+      "single_char_collision_rate": 0.09323
+    },
+    "english_45": {
+      "n_words": 45,
+      "mean_nn_edit_dist": 2.2222,
+      "frac_at_dist1": 0.3556,
+      "dist1_pairs": 9,
+      "single_char_collision_rate": 0.00221
+    },
+    "spanish_45": {
+      "n_words": 45,
+      "mean_nn_edit_dist": 2.8444,
+      "frac_at_dist1": 0.1556,
+      "dist1_pairs": 4,
+      "single_char_collision_rate": 0.00101
+    },
+    "eo_vs_en_collision_ratio": 42.19,
+    "eo_vs_es_collision_ratio": 92.31
+  },
+  "CS_T3_eurocentric_cognate_asymmetry": {
+    "es": {
+      "mean_norm_edit_dist_to_eo_root": 0.6016,
+      "close_cognate_rate_le_045": 0.25
+    },
+    "en": {
+      "mean_norm_edit_dist_to_eo_root": 0.8119,
+      "close_cognate_rate_le_045": 0.125
+    },
+    "ru": {
+      "mean_norm_edit_dist_to_eo_root": 0.8836,
+      "close_cognate_rate_le_045": 0.0417
+    },
+    "ja": {
+      "mean_norm_edit_dist_to_eo_root": 0.8662,
+      "close_cognate_rate_le_045": 0.0
+    },
+    "zh": {
+      "mean_norm_edit_dist_to_eo_root": 0.9124,
+      "close_cognate_rate_le_045": 0.0417
+    },
+    "sw": {
+      "mean_norm_edit_dist_to_eo_root": 0.85,
+      "close_cognate_rate_le_045": 0.0
+    }
+  },
+  "CS_T4_ud_final_char_pos": {
+    "esperanto_prago": {
+      "n_tokens": 3248,
+      "vocab_matched": 1000,
+      "frac_types_final_char_neighbor": 0.202,
+      "frac_types_final_char_flips_POS": 0.124,
+      "correlative_token_share": 0.0797,
+      "mal_antonym_token_share": 0.0111
+    },
+    "english_ewt": {
+      "n_tokens": 20846,
+      "vocab_matched": 1000,
+      "frac_types_final_char_neighbor": 0.111,
+      "frac_types_final_char_flips_POS": 0.085
+    },
+    "spanish_gsd": {
+      "n_tokens": 10513,
+      "vocab_matched": 1000,
+      "frac_types_final_char_neighbor": 0.092,
+      "frac_types_final_char_flips_POS": 0.04
+    },
+    "danish_ddt": {
+      "n_tokens": 8271,
+      "vocab_matched": 1000,
+      "frac_types_final_char_neighbor": 0.112,
+      "frac_types_final_char_flips_POS": 0.071
+    }
+  },
+  "CS_T5_bangor_miami_spanglish": {
+    "corpus": "Bangor Miami Spanish-English Bilingual Corpus (5 mixed convs, 150.2 min)",
+    "n_utts_ge4w": 2742,
+    "en_only": 1198,
+    "es_only": 1070,
+    "true_mixed_spanglish": 182,
+    "func_matrix_purity": 0.7788,
+    "content_bolt_purity": 0.7205,
+    "diff_func_minus_content": 0.0584,
+    "p_perm": 0.0172,
+    "poplack_free_morpheme_bound_splits": 0
+  },
+  "CS_T6_sign_union_3_plus_5": {
+    "lexicon_size_per_lang": 120,
+    "stokoe_3_only_collision_error": 0.5,
+    "downward_sieve_soft_fake6_monad_survival": 1.0,
+    "reference_hard_fake6_false_kill_w10_22a": 0.06,
+    "sound_plank_bullshit_kill_rate": 0.9857,
+    "mayer_vietoris_pushout_5_plus_5_minus_3": 7,
+    "fibered_union_3_plus_5_dim": 8,
+    "union_8_nmf_collision_error": 0.0,
+    "adjunction_exact": true
+  }
+}
