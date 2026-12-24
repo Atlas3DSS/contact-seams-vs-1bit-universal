@@ -29,9 +29,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont
-
 ROOT = Path(__file__).resolve().parent.parent
 CL_DIR = Path(os.environ.get("CONTACT_LING_DIR", "/tmp/contact_ling"))
 SEED = 20261222
@@ -102,7 +99,7 @@ def run_cs_t1_t2_t3() -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
         t1[lg] = {
             "n_pairs": len(ANTONYM_PAIRS),
             "prefix_1bit_ridge_rate": round(pf / len(ANTONYM_PAIRS), 4),
-            "mean_norm_edit_distance": round(float(np.mean(nds)), 4),
+            "mean_norm_edit_distance": round(sum(nds) / len(nds), 4),
             "prefix_drop_inversion_rate": round(inv / len(ANTONYM_PAIRS), 4),
             "unique_roots_required": roots,
         }
@@ -147,7 +144,7 @@ def run_cs_t1_t2_t3() -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
             e_hit += sum(1 for e in edits if e in wset)
         return {
             "n_words": len(words),
-            "mean_nn_edit_dist": round(float(np.mean(nn)), 4),
+            "mean_nn_edit_dist": round(sum(nn) / len(nn), 4),
             "frac_at_dist1": round(d1_cnt / len(words), 4),
             "dist1_pairs": d1_pairs,
             "single_char_collision_rate": round(e_hit / max(1, e_tot), 5),
@@ -162,7 +159,7 @@ def run_cs_t1_t2_t3() -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
     for lg in ("es", "en", "ru", "ja", "zh", "sw"):
         ds = [lev(d["eo"][0], d[lg][0]) / max(len(d["eo"][0]), len(d[lg][0])) for d in ANTONYM_PAIRS.values()]
         t3[lg] = {
-            "mean_norm_edit_dist_to_eo_root": round(float(np.mean(ds)), 4),
+            "mean_norm_edit_dist_to_eo_root": round(sum(ds) / len(ds), 4),
             "close_cognate_rate_le_045": round(sum(x <= 0.45 for x in ds) / len(ds), 4),
         }
     return t1, t2, t3
@@ -266,6 +263,8 @@ def run_cs_t4_t5() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         elif (sf + sc) > 0:
             n_es += 1
 
+    import numpy as np
+
     rng = np.random.default_rng(SEED)
     fp, cp = np.array(fp_l), np.array(cp_l)
     obs = float(fp.mean() - cp.mean())
@@ -293,7 +292,6 @@ def run_cs_t6_sign_union() -> Dict[str, Any]:
     Johnston & Schembri 2007, Oz 2026) with an imported W10-22A external reference constant (0.06).
     Zero sealed blind Auslan data touched; explicitly synthetic combinatorial toy model.
     """
-    rng = np.random.default_rng(SEED)
     # Construct 120 synthetic textbook sign lexemes sharing a 3-param iconic core
     # 5 parameters: (Location, Handshape, Movement_Path) [3-core] + (SO3_Orientation, Facial_NMF) [2-local-fiber]
     n_pairs = 60
@@ -377,6 +375,8 @@ def run_cs_t6_sign_union() -> Dict[str, Any]:
 
 
 def load_font(sz: int, bold: bool = False):
+    from PIL import ImageFont
+
     for p in (
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
@@ -387,6 +387,8 @@ def load_font(sz: int, bold: bool = False):
 
 
 def render_proof_png(res: Dict[str, Any]) -> None:
+    from PIL import Image, ImageDraw
+
     W, H = 1560, 880
     BG, CARD, BORDER, INK, MUTED, GRID = (248, 246, 240), (255, 255, 255), (210, 206, 198), (26, 30, 38), (95, 102, 114), (232, 230, 224)
     C_RED, C_TEAL, C_BLUE, C_AMBER, C_PURP, C_SLATE = (196, 58, 48), (24, 142, 128), (33, 102, 172), (212, 134, 24), (122, 68, 166), (125, 132, 144)

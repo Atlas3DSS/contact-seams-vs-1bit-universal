@@ -1,0 +1,193 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "contact-seams-vs-1bit-universal",
+  "certifies_zero_unknowns": false,
+  "toggle_off_delta": 0.0,
+  "status": "PUSHED_DOWN",
+  "baseline_commit_t1": "e3960d5",
+  "substrate_tier_counts": {
+    "T0_VL_EXACT": 4,
+    "T1_NGRAM_LUT": 2,
+    "T2_LOW_LEVEL_KERNEL": 13,
+    "T3_MINIMAL_NEURAL_RESIDUAL": 0
+  },
+  "modules": [
+    {
+      "path": "scripts/verify_contact_seams.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbols": [
+        {
+          "name": "verify_hygiene",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib regex + filesystem scan",
+          "notes": "Zero external dependencies."
+        },
+        {
+          "name": "verify_strict_sums",
+          "kind": "function",
+          "tier": "T0_VL_EXACT",
+          "substrate": "Exact SHA-256 cryptographic ledger verification",
+          "notes": "Bit-exact manifest verifier over SHA256SUMS.txt."
+        },
+        {
+          "name": "verify_invariants",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib JSON invariant assertions (CS-T1..T6)",
+          "notes": "Zero neural or third-party dependencies."
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib argparse entry point",
+          "notes": "Runs in 0.02s, 17,664 KB RSS."
+        }
+      ],
+      "kill_predicate": "Any assertion failure or SHA256SUMS mismatch kills commit."
+    },
+    {
+      "path": "scripts/run_contact_vs_1bit_audit.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbols": [
+        {
+          "name": "CORPUS_FILES",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "5-entry static corpus filename ledger",
+          "notes": "Pinned via SHA-256."
+        },
+        {
+          "name": "ANTONYM_PAIRS",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "24x7 static lexical antonym lookup table",
+          "notes": "Zero runtime allocation overhead."
+        },
+        {
+          "name": "lev",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib O(m*n) rolling-row DP Levenshtein distance",
+          "notes": "Zero external deps."
+        },
+        {
+          "name": "run_cs_t1_t2_t3",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib lexical/edit-distance audit (pushed down from NumPy np.mean)",
+          "notes": "Replaced np.mean with stdlib sum/len; zero NumPy/PIL required."
+        },
+        {
+          "name": "tbl_audit",
+          "kind": "nested_function",
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Hash-set 1-edit neighborhood LUT over 45-word correlative table",
+          "notes": "Pure stdlib set membership."
+        },
+        {
+          "name": "run_cs_t4_t5",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure stdlib CoNLL-U/JSON parsing + lazy-imported NumPy 5000x permutation test",
+          "notes": "NumPy deferred to permutation loop only."
+        },
+        {
+          "name": "load_ud",
+          "kind": "nested_function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib TSV/regex CoNLL-U parser",
+          "notes": "Zero external deps."
+        },
+        {
+          "name": "ud_stats",
+          "kind": "nested_function",
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Prefix wildcard hash-bucket LUT (w[:-1]+'*') for final-char POS flip audit",
+          "notes": "O(V) linear bucket lookup."
+        },
+        {
+          "name": "run_cs_t6_sign_union",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib combinatorial sieve & Mayer-Vietoris pushout verifier",
+          "notes": "Removed dead unused np.random.default_rng(SEED) call; zero NumPy required."
+        },
+        {
+          "name": "load_font",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Lazy-imported Pillow ImageFont loader (render path only)",
+          "notes": "Not imported during non-render computation."
+        },
+        {
+          "name": "render_proof_png",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Lazy-imported Pillow rasterizer for 4-panel proof PNG",
+          "notes": "PIL isolated strictly to PNG emission."
+        },
+        {
+          "name": "tw",
+          "kind": "nested_function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pillow text bounding-box width helper",
+          "notes": "Inside render_proof_png."
+        },
+        {
+          "name": "cen",
+          "kind": "nested_function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pillow centered text draw helper",
+          "notes": "Inside render_proof_png."
+        },
+        {
+          "name": "pinned_corpus_hashes",
+          "kind": "function",
+          "tier": "T0_VL_EXACT",
+          "substrate": "Pure stdlib SHA-256 corpus digest pinner",
+          "notes": "Zero external deps."
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "End-to-end audit orchestrator",
+          "notes": "Emits contact_seams_results.json and PNG."
+        }
+      ],
+      "kill_predicate": "Any single field divergence in CS-T1..T6 vs results/contact_seams_results.json or verify_contact_seams.py --strict-sums failure kills pushdown."
+    }
+  ],
+  "executed_pushdowns": [
+    {
+      "id": "PD-CS-01",
+      "path": "scripts/run_contact_vs_1bit_audit.py",
+      "from_substrate": "Eager top-level NumPy + PIL imports; np.mean in CS-T1/T2/T3; dead np.random.default_rng in CS-T6",
+      "to_substrate": "T2 pure Python stdlib for CS-T1/T2/T3/T6 + lazy NumPy in CS-T5 permutation test + lazy PIL in render_proof_png",
+      "measured_savings": {
+        "t1_t1236_rss_kb": 40148,
+        "t2_t1236_rss_kb": 19456,
+        "rss_reduction_kb": 20692,
+        "rss_reduction_pct": 51.54,
+        "t1_t1236_wall_s": 0.15,
+        "t2_t1236_wall_s": 0.1
+      },
+      "parity_proof": {
+        "cs_t1_exact_match": true,
+        "cs_t2_exact_match": true,
+        "cs_t3_exact_match": true,
+        "cs_t4_exact_match": true,
+        "cs_t5_exact_match": true,
+        "cs_t6_exact_match": true,
+        "numpy_and_pil_absent_for_t1236": true
+      },
+      "kill_predicate": "Revert if any CS-T1..T6 value differs from results/contact_seams_results.json."
+    }
+  ]
+}
