@@ -56,7 +56,12 @@ def verify_invariants() -> None:
     assert t5["poplack_free_morpheme_bound_splits"] == 0
     assert t5["func_matrix_purity"] > t5["content_bolt_purity"] and t5["p_perm"] < 0.05
 
+    assert "compute_environment" in d and "pinned_corpus_sha256" in d
+    assert len(d["pinned_corpus_sha256"]) == 5
+
     t6 = d["CS_T6_sign_union_3_plus_5"]
+    assert t6["data_origin"] == "synthetic_combinatorial_toy_model"
+    assert t6["certifies_zero_unknowns"] is False
     assert t6["adjunction_exact"] is True and t6["fibered_union_3_plus_5_dim"] == 8 and t6["union_8_nmf_collision_error"] == 0.0
 
 

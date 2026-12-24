@@ -2,6 +2,36 @@
   "schema_version": "contact_seams_vs_1bit_universal/v1",
   "certifies_zero_unknowns": false,
   "seed": 20261222,
+  "compute_environment": {
+    "os": "Linux 6.8.0-149-generic (x86_64)",
+    "python_version": "3.12.3",
+    "cpu_model": "AMD Ryzen 9 5900XT 16-Core Processor",
+    "host_ram_gib": 62,
+    "wall_time_seconds": 0.2377,
+    "corpus_dir_env_var": "CONTACT_LING_DIR"
+  },
+  "pinned_corpus_sha256": {
+    "eo_prago-ud-test.conllu": {
+      "bytes": 244859,
+      "sha256": "5cd064b57339762c4e5cfba615192cc6afc9d6a3ae615ea380e15d830aaf2d6f"
+    },
+    "en_ewt-ud-test.conllu": {
+      "bytes": 1901339,
+      "sha256": "5b5df91ca23677345b941dc58d81617753e0d2d8bee12094e2a25cead3c18973"
+    },
+    "es_gsd-ud-test.conllu": {
+      "bytes": 759383,
+      "sha256": "f6a7a64c61a089f311bc8299f87e62f3af5c92d444a5d51681d1fa42234dca95"
+    },
+    "da_ddt-ud-test.conllu": {
+      "bytes": 639325,
+      "sha256": "d4365f42a2b6390dec74e9526156a19d5686d817112e2dda7e90bd4967c63ff8"
+    },
+    "bangor_miami_mixed_500.json": {
+      "bytes": 147888,
+      "sha256": "728fbef4043d39f302ea7b47dc67264b9b3fb7438ac9f2bb1100c522409dceff"
+    }
+  },
   "CS_T1_antonym_fec": {
     "eo": {
       "n_pairs": 24,
@@ -145,7 +175,14 @@
     "poplack_free_morpheme_bound_splits": 0
   },
   "CS_T6_sign_union_3_plus_5": {
+    "data_origin": "synthetic_combinatorial_toy_model",
+    "certifies_zero_unknowns": false,
+    "imported_reference_constant_note": "reference_hard_fake6_false_kill_w10_22a=0.06 is an imported external constant from W10-22A, not measured on real Auslan data here.",
     "lexicon_size_per_lang": 120,
+    "synthetic_alignment_pool": {
+      "n_true_monads": 120,
+      "n_distractors": 280
+    },
     "stokoe_3_only_collision_error": 0.5,
     "downward_sieve_soft_fake6_monad_survival": 1.0,
     "reference_hard_fake6_false_kill_w10_22a": 0.06,
